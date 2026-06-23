@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHING'ENDE Album Launch - Mansango | Oct 10, 2026</title>
+    <meta name="description" content="Book tickets for CHING'ENDE Album Launch. Pay via M-PESA or Pata Tiketi Mdogo Mdogo.">
+    <link rel="icon" href="https://zxforhokpsiqkceesalk.supabase.co/storage/v1/object/public/logo/Untitled%20folder/sano.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo"><img src="https://zxforhokpsiqkceesalk.supabase.co/storage/v1/object/public/logo/Untitled%20folder/sano.jpg" alt="CHING'ENDE" class="logo-icon"><span class="logo-text">CHING'ENDE LAUNCH</span></a>
+        <ul class="nav-links">
+            <li><a class="nav-link on" data-page="home">Home</a></li>
+            <li><a class="nav-link" data-page="book">Book Now</a></li>
+            <li><a class="nav-link" data-page="mdogo">🎫 Pata Tiketi</a></li>
+            <li><a class="nav-link" data-page="donate">💛 Donate</a></li>
+            <li><a class="nav-link" data-page="about">About</a></li>
+            <li><a class="nav-link" data-page="contact">Contact</a></li>
+        </ul>
+        <a class="btn-glow" id="navGetTickets">Get Tickets</a>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section class="section active" id="page-home">
+        <div class="hero"><div class="hero-inner">
+            <div class="badge">🎵 ALBUM LAUNCH • MANSANGO | 📅 OCT 10, 2026 • 6PM</div>
+            <h1><span class="g">CHING</span><span class="gd">'ENDE</span><br>Album Launch</h1>
+            <p class="hero-subtitle">🫘 The biggest album launch of 2026!</p>
+            <div class="btns">
+                <button class="btn btn-green" id="homeGetTickets">🎫 Get Tickets</button>
+                <button class="btn btn-mdogo" id="homeMdogo">🎫 Pata Tiketi Mdogo Mdogo</button>
+                <button class="btn btn-donate" id="homeDonate">💛 Donate</button>
+                <a href="https://wa.me/254748840501" target="_blank" class="btn btn-wa">💬 WhatsApp</a>
+            </div>
+            <div class="countdown" id="countdown">
+                <div class="cd-item"><span id="cd-d">00</span><small>Days</small></div>
+                <div class="cd-item"><span id="cd-h">00</span><small>Hours</small></div>
+                <div class="cd-item"><span id="cd-m">00</span><small>Mins</small></div>
+                <div class="cd-item"><span id="cd-s">00</span><small>Secs</small></div>
+            </div>
+            <div class="section-title"><h2>🎫 Choose Your Ticket</h2></div>
+            <div class="pricing">
+                <div class="pcard card-regular" data-ticket="Regular" data-price="500">
+                    <div><div class="ticket-icon">🎫</div><h3>Regular</h3><div class="price">KSH 500</div><ul><li>General Admission</li><li>Main Arena</li><li>Standard Seat</li></ul></div>
+                    <button class="btn-pick">Select</button>
+                </div>
+                <div class="pcard card-vip" data-ticket="VIP" data-price="1000">
+                    <div><div class="ticket-icon">👑</div><h3>VIP</h3><div class="price">KSH 1,000</div><ul><li>General Admission</li><li>Main Arena</li><li>Standard Seat</li></ul></div>
+                    <button class="btn-pick">Select</button>
+                </div>
+                <div class="pcard card-vip-group" data-ticket="VIP Group (5 People)" data-price="4000">
+                    <div><div class="ticket-icon">👑👑</div><h3>VIP Group</h3><div class="price">KSH 4,000</div><ul><li>General Admission</li><li>Main Arena</li><li>Standard Seat</li></ul></div>
+                    <button class="btn-pick">Select</button>
+                </div>
+                <div class="pcard card-vvip" data-ticket="VVIP" data-price="2000">
+                    <div><div class="ticket-icon">💎</div><h3>VVIP</h3><div class="price">KSH 2,000</div><ul><li>General Admission</li><li>Main Arena</li><li>Standard Seat</li></ul></div>
+                    <button class="btn-pick">Select</button>
+                </div>
+                <div class="pcard card-vvip-group" data-ticket="VVIP Group (5 People)" data-price="9000">
+                    <div><div class="ticket-icon">💎💎</div><h3>VVIP Group</h3><div class="price">KSH 9,000</div><ul><li>General Admission</li><li>Main Arena</li><li>Standard Seat</li></ul></div>
+                    <button class="btn-pick">Select</button>
+                </div>
+            </div>
+            <div id="bookingFormSection" class="booking-form-section">
+                <div class="form-card">
+                    <h3 class="form-title">📝 Complete Booking</h3>
+                    <form id="bookingForm">
+                        <div class="f-group"><label>👤 Full Name</label><input type="text" id="bName" required></div>
+                        <div class="f-group"><label>📱 M-PESA Phone</label><input type="tel" id="bPhone" required></div>
+                        <div class="f-group"><label>📧 Email</label><input type="email" id="bEmail" required></div>
+                        <div class="f-group"><label>🎟️ Ticket</label><select id="bTicket"><option value="">Select...</option><option value="Regular|500">Regular - 500</option><option value="VIP|1000">VIP - 1,000</option><option value="VIP Group (5 People)|4000">VIP Group - 4,000</option><option value="VVIP|2000">VVIP - 2,000</option><option value="VVIP Group (5 People)|9000">VVIP Group - 9,000</option></select></div>
+                        <div class="f-group"><label>🔢 Qty</label><input type="number" id="bQty" min="1" max="20" value="1"></div>
+                        <div class="sum-box"><div class="s-row bold"><span>Total:</span><span id="sumTotal">KSH 0</span></div></div>
+                        <button type="submit" class="btn-pay" id="payBtn">📱 Pay Now via M-PESA</button>
+                        <button type="button" class="btn-mdogo-pay" id="mdogoPayBtnForm">🎫 Pata Tiketi Mdogo Mdogo</button>
+                    </form>
+                    <div class="msg-box" id="msgBox"></div>
+                </div>
+            </div>
+        </div></div>
+    </section>
+
+    <!-- BOOK PAGE -->
+    <section class="section" id="page-book">
+        <div class="page-top"><h2>Reserve Your Spot</h2></div>
+        <div class="form-card"><h3 class="form-title">🎫 Ticket Reservation</h3>
+            <form id="bookingForm2">
+                <div class="f-group"><label>👤 Full Name</label><input type="text" id="bName2" required></div>
+                <div class="f-group"><label>📱 Phone</label><input type="tel" id="bPhone2" required></div>
+                <div class="f-group"><label>📧 Email</label><input type="email" id="bEmail2" required></div>
+                <div class="f-group"><label>🎟️ Ticket</label><select id="bTicket2"><option value="">Select...</option><option value="Regular|500">Regular - 500</option><option value="VIP|1000">VIP - 1,000</option><option value="VIP Group (5 People)|4000">VIP Group - 4,000</option><option value="VVIP|2000">VVIP - 2,000</option><option value="VVIP Group (5 People)|9000">VVIP Group - 9,000</option></select></div>
+                <div class="f-group"><label>🔢 Qty</label><input type="number" id="bQty2" min="1" max="20" value="1"></div>
+                <div class="sum-box"><div class="s-row bold"><span>Total:</span><span id="sumTotal2">KSH 0</span></div></div>
+                <button type="submit" class="btn-pay" id="payBtn2">📱 Pay Now</button>
+                <button type="button" class="btn-mdogo-pay" id="mdogoPayBtnForm2">🎫 Pata Tiketi</button>
+            </form>
+            <div class="msg-box" id="msgBox2"></div>
+        </div>
+    </section>
+
+    <!-- PATA TIKETI MDOGO MDOGO -->
+    <section class="section" id="page-mdogo">
+        <div class="mdogo-container">
+            <div class="form-card" id="mdogoLogin">
+                <div class="mdogo-icon">🎫</div>
+                <h1 class="mdogo-title">Pata Tiketi Mdogo Mdogo</h1>
+                <p class="mdogo-subtitle">Save little by little until you reach your ticket goal!</p>
+                <div class="f-group"><label>📱 M-PESA Phone</label><input type="tel" id="mdogoPhone" placeholder="0712 345 678"></div>
+                <button id="mdogoLoginBtn" class="mdogo-btn">🔑 Login / Register</button>
+                <div class="msg-box" id="mdogoLoginMsg"></div>
+            </div>
+            <div class="form-card hidden" id="mdogoRegister">
+                <h2 class="mdogo-title">Register</h2>
+                <div class="f-group"><label>👤 Full Name</label><input type="text" id="mdogoFullName"></div>
+                <div class="f-group"><label>📧 Email</label><input type="email" id="mdogoEmail"></div>
+                <button id="mdogoRegisterBtn" class="mdogo-btn">✅ Save & Continue</button>
+                <div class="msg-box" id="mdogoRegMsg"></div>
+            </div>
+            <div class="form-card hidden" id="mdogoChoose">
+                <h2 class="mdogo-title">🎫 Choose Target Ticket</h2>
+                <div class="f-group"><label>Ticket Type</label><select id="mdogoTicket"><option value="Regular|500">Regular - KSH 500</option><option value="VIP|1000">VIP - KSH 1,000</option><option value="VIP Group (5 People)|4000">VIP Group - KSH 4,000</option><option value="VVIP|2000">VVIP - KSH 2,000</option><option value="VVIP Group (5 People)|9000">VVIP Group - KSH 9,000</option></select></div>
+                <div class="balance-card"><div class="balance-label">Target Amount</div><div id="mdogoTargetDisplay" class="balance-amount">KSH 500</div></div>
+                <button id="mdogoCreateBtn" class="mdogo-btn">✅ Start Saving</button>
+            </div>
+            <div class="form-card hidden" id="mdogoDashboard">
+                <h2 class="mdogo-title">My Pata Tiketi</h2>
+                <div class="acc-info"><div class="acc-name" id="mdogoDispName">-</div><div class="acc-detail">📱 <span id="mdogoDispPhone">-</span> | 📧 <span id="mdogoDispEmail">-</span></div></div>
+                <div class="balance-card"><div class="balance-label">Remaining Balance</div><div class="balance-amount" id="mdogoRemaining">KSH 0</div></div>
+                <div class="progress-text"><span>Saved: <strong>KSH <span id="mdogoTotalPaid">0</span></strong></span><span>Target: <strong>KSH <span id="mdogoTarget">0</span></strong></span></div>
+                <div class="progress-bar"><div class="progress-fill" id="mdogoProgressFill" style="width:0%"><span id="mdogoPercent">0%</span></div></div>
+                <div class="f-group"><label>💰 Amount to Pay</label><input type="number" id="mdogoPayAmount" value="50" min="10"></div>
+                <button id="mdogoPayBtn" class="mdogo-btn">📱 Pay via M-PESA</button>
+                <div class="msg-box" id="mdogoPayMsg"></div>
+                <div class="history-section"><h3>📋 Transaction History</h3><div class="payment-history" id="mdogoHistory"><p class="no-data">No transactions yet</p></div></div>
+                <div class="ticket-ready hidden" id="mdogoTicketReady"><div class="ticket-ready-icon">🎉</div><h3>🎫 Ticket Ready!</h3><p>Target reached! Ticket sent to your email.</p></div>
+                <button id="mdogoLogoutBtn" class="mdogo-logout-btn">🚪 Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- DONATE PAGE -->
+    <section class="section" id="page-donate">
+        <div class="page-top"><h2>💛 Donate</h2></div>
+        <div class="form-card"><h3 class="form-title">💛 Make a Donation</h3>
+            <form id="donateForm">
+                <div class="f-group"><label>📱 M-PESA Phone</label><input type="tel" id="dPhone" required></div>
+                <div class="f-group"><label>💰 Amount (min KSH 10)</label><input type="number" id="dAmount" value="100" min="10" required></div>
+                <button type="submit" class="btn-pay" id="donateBtn" style="background:var(--g);color:#000">💛 Donate Now</button>
+            </form>
+            <div class="msg-box" id="donateMsg"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="section" id="page-about">
+        <div class="page-top"><h2>About</h2></div>
+        <div class="about-grid">
+            <div class="about-card"><div class="about-icon">🎯</div><h3>Mission</h3><p>Unforgettable experiences.</p></div>
+            <div class="about-card"><div class="about-icon">👁️</div><h3>Vision</h3><p>Kenya's most sought-after event.</p></div>
+            <div class="about-card"><div class="about-icon">📅</div><h3>Big Night</h3><p>Oct 10, 2026. Gates 6PM.</p></div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section class="section" id="page-contact">
+        <div class="page-top"><h2>Contact</h2></div>
+        <div class="contact-card">
+            <div class="contact-icon">💬</div>
+            <h3>WhatsApp</h3>
+            <p class="contact-phone">📱 0748 840 501</p>
+            <a href="https://wa.me/254748840501" target="_blank" class="btn btn-wa">💬 Chat on WhatsApp</a>
+            <p class="contact-till">🏦 Till: 3626261 (Caleb Sangara)</p>
+        </div>
+    </section>
+
+    <!-- DEVELOPER SECTION -->
+    <div class="dev-section">
+        <p class="dev-name">Developed by <strong>Felix Nyabuto</strong></p>
+        <p class="dev-phone">📞 Call/WhatsApp: <strong>0716 625 790</strong></p>
+        <a href="https://wa.me/254716625790?text=Hello%20Felix,%20I%20need%20help%20with%20CHING'ENDE%20tickets" target="_blank" class="wa-btn">💬 Chat with Developer</a>
+        <a href="https://wa.me/254748840501?text=Hello%20CHING'ENDE%20Team" target="_blank" class="wa-btn">💬 Chat with CHING'ENDE Team</a>
+        <p class="dev-copy">© 2026 CHING'ENDE. All rights reserved.</p>
+    </div>
+    <footer><p>🫘 CHING'ENDE LAUNCH • Oct 10, 2026 • 💬 0748 840 501 • 🏦 Till: 3626261</p></footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
